@@ -68,3 +68,21 @@ test('unknown language and object-prototype keys fall back safely to English', (
     assert.equal(getFeedbackFormStrings(lang), FEEDBACK_FORM_STRINGS[lang]);
   }
 });
+
+test('feedback lookups work without ES2022 Object.hasOwn', () => {
+  const original = Object.getOwnPropertyDescriptor(Object, 'hasOwn');
+  // Simulate an older engine that has hasOwnProperty but not Object.hasOwn.
+  Reflect.deleteProperty(Object, 'hasOwn');
+  try {
+    for (const lang of ['th', 'vi'] as const) {
+      assert.equal(getFeedbackStrings(lang), FEEDBACK_STRINGS[lang]);
+      assert.equal(getFeedbackFormStrings(lang), FEEDBACK_FORM_STRINGS[lang]);
+    }
+    for (const lang of ['de', 'constructor', '__proto__', 'toString']) {
+      assert.equal(getFeedbackStrings(lang), FEEDBACK_STRINGS.en);
+      assert.equal(getFeedbackFormStrings(lang), FEEDBACK_FORM_STRINGS.en);
+    }
+  } finally {
+    if (original) Object.defineProperty(Object, 'hasOwn', original);
+  }
+});

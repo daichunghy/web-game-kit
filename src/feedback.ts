@@ -163,7 +163,7 @@ export const FEEDBACK_STRINGS: Record<FeedbackLang, FeedbackStrings> = {
 };
 
 export function getFeedbackStrings(lang: string): FeedbackStrings {
-  return Object.hasOwn(FEEDBACK_STRINGS, lang) ? FEEDBACK_STRINGS[lang as FeedbackLang] : FEEDBACK_STRINGS.en;
+  return Object.prototype.hasOwnProperty.call(FEEDBACK_STRINGS, lang) ? FEEDBACK_STRINGS[lang as FeedbackLang] : FEEDBACK_STRINGS.en;
 }
 
 /** Labels for the in-game "type and Send" form (`@icodewoods/web-game-kit/feedback-send`). */
@@ -292,7 +292,7 @@ export const FEEDBACK_FORM_STRINGS: Record<FeedbackLang, FeedbackFormStrings> = 
 };
 
 export function getFeedbackFormStrings(lang: string): FeedbackFormStrings {
-  return Object.hasOwn(FEEDBACK_FORM_STRINGS, lang) ? FEEDBACK_FORM_STRINGS[lang as FeedbackLang] : FEEDBACK_FORM_STRINGS.en;
+  return Object.prototype.hasOwnProperty.call(FEEDBACK_FORM_STRINGS, lang) ? FEEDBACK_FORM_STRINGS[lang as FeedbackLang] : FEEDBACK_FORM_STRINGS.en;
 }
 
 /** Strictly disables outbound links on Y8, GamePix, GameDistribution and other ad portals; GameMonetize allows them. */

@@ -136,7 +136,7 @@ export const FEEDBACK_STRINGS = {
     },
 };
 export function getFeedbackStrings(lang) {
-    return Object.hasOwn(FEEDBACK_STRINGS, lang) ? FEEDBACK_STRINGS[lang] : FEEDBACK_STRINGS.en;
+    return Object.prototype.hasOwnProperty.call(FEEDBACK_STRINGS, lang) ? FEEDBACK_STRINGS[lang] : FEEDBACK_STRINGS.en;
 }
 export const FEEDBACK_FORM_STRINGS = {
     en: {
@@ -246,7 +246,7 @@ export const FEEDBACK_FORM_STRINGS = {
     },
 };
 export function getFeedbackFormStrings(lang) {
-    return Object.hasOwn(FEEDBACK_FORM_STRINGS, lang) ? FEEDBACK_FORM_STRINGS[lang] : FEEDBACK_FORM_STRINGS.en;
+    return Object.prototype.hasOwnProperty.call(FEEDBACK_FORM_STRINGS, lang) ? FEEDBACK_FORM_STRINGS[lang] : FEEDBACK_FORM_STRINGS.en;
 }
 /** Strictly disables outbound links on Y8, GamePix, GameDistribution and other ad portals; GameMonetize allows them. */
 export function supportsExternalLinks(target, provider) {
